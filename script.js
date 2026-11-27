@@ -103,3 +103,7 @@
         document.body.classList.toggle("darkmode");
     });
 }
+    const calmonth = new Date()
+    const cmonth = calmonth.toLocaleString('de-DE', { month:'long'})
+    document.getElementsByClassName("CMonat")[0].innerHTML = cmonth
+    console.log(cmonth)
