@@ -103,7 +103,96 @@
         document.body.classList.toggle("darkmode");
     });
 }
-    const calmonth = new Date()
-    const cmonth = calmonth.toLocaleString('de-DE', { month:'long'})
-    document.getElementsByClassName("CMonat")[0].innerHTML = cmonth
-    console.log(cmonth)
+{
+    const heute = new Date();
+
+    const monat = heute.getMonth();
+    const jahr = heute.getFullYear();
+    const tagHeute = heute.getDate();
+
+    const monatsnamen = [
+        "Januar", "Februar", "März", "April", "Mai", "Juni",
+        "Juli", "August", "September", "Oktober", "November", "Dezember"
+    ];
+
+    const container = document.getElementById("kalender");
+
+    const ersterTag = new Date(jahr, monat, 1);
+    const letzterTag = new Date(jahr, monat + 1, 0);
+
+    let startTag = ersterTag.getDay() - 1;
+
+    if (startTag === -1) {
+        startTag = 6;
+    }
+
+    let html = `
+        <table>
+            <thead>
+                <tr>
+                    <th class="CMonat" colspan="7">
+                        ${monatsnamen[monat]} ${jahr}
+                    </th>
+                </tr>
+                <tr>
+                    <th>Mo</th>
+                    <th>Di</th>
+                    <th>Mi</th>
+                    <th>Do</th>
+                    <th>Fr</th>
+                    <th>Sa</th>
+                    <th>So</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    let tag = 1;
+
+    for (let woche = 0; woche < 6; woche++) {
+
+        html += "<tr>";
+
+        for (let tagDerWoche = 0; tagDerWoche < 7; tagDerWoche++) {
+
+            const zellenIndex = woche * 7 + tagDerWoche;
+
+            if (
+                zellenIndex < startTag ||
+                tag > letzterTag.getDate()
+            ) {
+
+                html += '<td class="amonat"></td>';
+
+            } else {
+
+                let klasse = "";
+
+                if (tagDerWoche === 5) {
+                    klasse = "Sa";
+                }
+
+                if (tagDerWoche === 6) {
+                    klasse = "So";
+                }
+
+                if (tag === tagHeute) {
+                    klasse += " today";
+                }
+
+                html += `<td class="${klasse.trim()}">${tag}</td>`;
+
+                tag++;
+            }
+        }
+
+        html += "</tr>";
+    }
+
+    html += `
+            </tbody>
+        </table>
+    `;
+
+    container.innerHTML = html;
+}
