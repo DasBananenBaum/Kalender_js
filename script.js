@@ -126,7 +126,7 @@
         startTag = 6;
     }
 
-    let html = `
+    let Kalender = `
         <table>
             <thead>
                 <tr>
@@ -151,7 +151,7 @@
 
     for (let woche = 0; woche < 6; woche++) {
 
-        html += "<tr>";
+        Kalender += "<tr>";
 
         for (let tagDerWoche = 0; tagDerWoche < 7; tagDerWoche++) {
 
@@ -162,7 +162,7 @@
                 tag > letzterTag.getDate()
             ) {
 
-                html += '<td class="amonat"></td>';
+                Kalender += '<td class="amonat"></td>';
 
             } else {
 
@@ -180,19 +180,19 @@
                     klasse += " today";
                 }
 
-                html += `<td class="${klasse.trim()}">${tag}</td>`;
+                Kalender += `<td class="${klasse.trim()}">${tag}</td>`;
 
                 tag++;
             }
         }
 
-        html += "</tr>";
+        Kalender += "</tr>";
     }
 
-    html += `
+    Kalender += `
             </tbody>
         </table>
     `;
 
-    container.innerHTML = html;
+    container.innerHTML = Kalender;
 }
