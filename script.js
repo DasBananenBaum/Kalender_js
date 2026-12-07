@@ -153,38 +153,49 @@
 
         Kalender += "<tr>";
 
-        for (let tagDerWoche = 0; tagDerWoche < 7; tagDerWoche++) {
+        const letzterTagVormonat = new Date(jahr, monat, 0).getDate();
 
-            const zellenIndex = woche * 7 + tagDerWoche;
+for (let tagDerWoche = 0; tagDerWoche < 7; tagDerWoche++) {
 
-            if (
-                zellenIndex < startTag ||
-                tag > letzterTag.getDate()
-            ) {
+    const zellenIndex = woche * 7 + tagDerWoche;
 
-                Kalender += '<td class="amonat"></td>';
+    if (zellenIndex < startTag) {
 
-            } else {
+        const tagVormonat =
+            letzterTagVormonat - startTag + zellenIndex + 1;
 
-                let klasse = "";
+        Kalender += `<td class="amonat">${tagVormonat}</td>`;
+    }
+    else if (tag > letzterTag.getDate()) {
 
-                if (tagDerWoche === 5) {
-                    klasse = "Sa";
-                }
+        const tagNaechsterMonat =
+            tag - letzterTag.getDate();
 
-                if (tagDerWoche === 6) {
-                    klasse = "So";
-                }
+        Kalender += `<td class="amonat">${tagNaechsterMonat}</td>`;
 
-                if (tag === tagHeute) {
-                    klasse += " today";
-                }
+        tag++;
+    }
+    else {
 
-                Kalender += `<td class="${klasse.trim()}">${tag}</td>`;
+        let klasse = "";
 
-                tag++;
-            }
+        if (tagDerWoche === 5) {
+            klasse = "Sa";
         }
+
+        if (tagDerWoche === 6) {
+            klasse = "So";
+        }
+
+        if (tag === tagHeute) {
+            klasse += " today";
+        }
+
+        Kalender += `<td class="${klasse.trim()}">${tag}</td>`;
+
+        tag++;
+    }
+}
 
         Kalender += "</tr>";
     }
