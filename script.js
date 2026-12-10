@@ -74,7 +74,7 @@
         const holidays = [
             new Date(year, 0, 1),   // Neujahr
             addDays(easter, -2),    // Karfreitag
-            easter,
+            addDays(easter, 0),     // Ostersonntag
             addDays(easter, 1),     // Ostermontag
             new Date(year, 4, 1),   // Tag der Arbeit
             addDays(easter, 39),    // Christi Himmelfahrt
