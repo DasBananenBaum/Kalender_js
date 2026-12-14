@@ -95,11 +95,17 @@ td:hover {
     color:rgb(0, 68, 255);
 }
 h3  {
+    position: relative;
+    bottom: 10px;
+    text-align: center;
+    align-items: top;
+    color: black;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 140%;
     text-decoration: underline;
 }
-ul {
+li {
+    text-align: left;
     color: black;
     font-family: 'Times New Roman', Times, serif;
     font-size: 100%;

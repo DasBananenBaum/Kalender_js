@@ -207,3 +207,52 @@ for (let tagDerWoche = 0; tagDerWoche < 7; tagDerWoche++) {
 
     container.innerHTML = Kalender;
 }
+{
+    const heute = new Date();
+
+    const monat = heute.getMonth() + 1;
+    const tag = heute.getDate();
+
+    const liste = document.getElementById("ereignisse");
+
+    async function ladeEreignisse() {
+
+        try {
+
+            const antwort = await fetch(
+                `https://history.muffinlabs.com/date/${monat}/${tag}`
+            );
+
+            if (!antwort.ok) {
+                throw new Error("API konnte nicht geladen werden");
+            }
+
+            const daten = await antwort.json();
+
+            const ereignisse = daten.data.Events.slice(0, 4);
+
+            liste.innerHTML = "";
+
+            ereignisse.forEach(ereignis => {
+
+                const li = document.createElement("li");
+
+                li.textContent =
+                    `${ereignis.year}: ${ereignis.text}`;
+
+                liste.appendChild(li);
+
+            });
+
+        } catch (fehler) {
+
+            console.error("Fehler:", fehler);
+
+            liste.textContent =
+                "Historische Ereignisse konnten nicht geladen werden.";
+
+        }
+    }
+
+    ladeEreignisse();
+}
